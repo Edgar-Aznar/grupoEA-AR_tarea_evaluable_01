@@ -5,5 +5,7 @@ include: "rules/common.smk"
 rule all:
     input:
         "results/full/samples.tsv",
+        "results/full/deseq2_all_results.tsv",
 
 include: "rules/samples.smk"
+include: "rules/deseq2.smk"
