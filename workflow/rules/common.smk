@@ -7,3 +7,9 @@ SIZES = config["subsampling"]["sizes"]
 SEEDS = config["subsampling"]["seeds"]
 LIBRARIES = list(config["enrichment"]["libraries"])
 DIRECTIONS = ["up","down"]
+
+# Restricciones de los comodines (expresiones regulares)
+wildcard_constraints:
+    subset="full|n[0-9]+_s[0-9]+",
+    n="[0-9]+",
+    seed="[0-9]+",

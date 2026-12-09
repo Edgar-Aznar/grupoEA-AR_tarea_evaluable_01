@@ -15,3 +15,21 @@ rule prepare_full:
         reference=config["design"]["reference"],
     script:
         "../scripts/prepare_samples.py"
+        
+
+rule subsample:
+    input:
+        "results/full/samples.tsv",
+    output:
+        "results/n{n}_s{seed}/samples.tsv",
+    log:
+        "logs/n{n}_s{seed}/subsample.log",
+    conda:
+        "../envs/python.yaml"
+    params:
+        condition_column=config["design"]["condition_column"],
+        test=config["design"]["test"],
+        reference=config["design"]["reference"],
+        match_by=config["subsampling"]["match_by"],
+    script:
+        "../scripts/subsample.py"

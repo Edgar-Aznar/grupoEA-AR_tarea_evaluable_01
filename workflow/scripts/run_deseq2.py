@@ -38,7 +38,16 @@ print(f"Filtro: >= {min_count} lecturas en >= {min_samples} muestras; quedan {co
 
 
 # DESeq2: diseño con las covariables y la condición de interés al final
-design = "~ " + " + ".join(covariates + [condition])
+# Quitar del diseño las covariables con un solo valor en este subset:
+# si todas las muestras son de la misma placa, no hay nada que corregir
+used_covariates = []
+for cov in covariates:
+    if samples[cov].nunique() > 1:
+        used_covariates.append(cov)
+    else:
+        print(f"Covariable '{cov}' con un solo valor en este subset; se quita del diseño")
+
+design = "~ " + " + ".join(used_covariates + [condition])
 print(f"Diseño: {design}")
 
 dds = DeseqDataSet(
