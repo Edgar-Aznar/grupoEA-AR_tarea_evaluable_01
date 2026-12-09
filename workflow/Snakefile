@@ -6,6 +6,7 @@ rule all:
     input:
         "results/full/samples.tsv",
         "results/full/deseq2_all_results.tsv",
+        expand("results/n{n}_s{seed}/samples.tsv", n=SIZES, seed=SEEDS),
 
 include: "rules/samples.smk"
 include: "rules/deseq2.smk"
