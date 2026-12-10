@@ -28,3 +28,19 @@ rule volcano_plot:
         lfc_threshold=config["deseq2"]["lfc_threshold"],
     script:
         "../scripts/plot_volcano.py"
+
+
+rule ma_plot:
+    input:
+        "results/full/deseq2_all_results.tsv",
+    output:
+        "results/full/ma.png",
+    log:
+        "logs/full/ma.log",
+    conda:
+        "../envs/python.yaml"
+    params:
+        alpha=config["deseq2"]["alpha"],
+        lfc_threshold=config["deseq2"]["lfc_threshold"],
+    script:
+        "../scripts/plot_ma.py"
