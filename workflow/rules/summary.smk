@@ -47,3 +47,15 @@ rule plot_benchmark:
         "../envs/python.yaml"
     script:
         "../scripts/plot_benchmark.py"
+
+rule plot_metrics:
+    input:
+        "results/summary/metrics.tsv",
+    output:
+        "results/summary/metrics.png",
+    log:
+        "logs/summary/plot_metrics.log",
+    conda:
+        "../envs/python.yaml"
+    script:
+        "../scripts/plot_metrics.py"

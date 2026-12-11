@@ -11,6 +11,7 @@ rule all:
         "results/full/ma.png",
         "results/summary/n_de.tsv",
         "results/summary/metrics.tsv",
+        "results/summary/metrics.png",
         "results/summary/benchmark.png",
         expand("results/n{n}_s{seed}/samples.tsv", n=SIZES, seed=SEEDS),
         expand("results/n{n}_s{seed}/deseq2_all_results.tsv", n=SIZES, seed=SEEDS),
