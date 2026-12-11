@@ -16,29 +16,38 @@ for path in snakemake.input.subsamples:
     subset = path.split("/")[1]
     n_text, seed_text = subset[1:].split("_s")
     bench = pd.read_csv(path, sep="\t")
-    rows.append({"n": int(n_text), "seed": int(seed_text), "seconds": bench.loc[0, "s"]})
-
+    rows.append({
+        "n": int(n_text),
+        "seed": int(seed_text),
+        "seconds": bench.loc[0, "s"],
+        "cpu_seconds": bench.loc[0, "cpu_time"],
+    })
 table = pd.DataFrame(rows).sort_values(["n", "seed"])
 table.to_csv(snakemake.output.table, sep="\t", index=False)
 
-# Tiempo de la cohorte completa, como referencia
-full_seconds = pd.read_csv(snakemake.input.full, sep="\t").loc[0, "s"]
+# Tiempos de la cohorte completa, como referencia
+full_bench = pd.read_csv(snakemake.input.full, sep="\t")
+full_times = {"seconds": full_bench.loc[0, "s"], "cpu_seconds": full_bench.loc[0, "cpu_time"]}
+print(table.groupby("n")[["seconds", "cpu_seconds"]].agg(["mean", "std"]))
+print(f"full: {full_times}")
 
-# Media y desviación típica entre semillas para cada n
-summary = table.groupby("n")["seconds"].agg(["mean", "std"])
-print(summary)
-print(f"full: {full_seconds:.1f} s")
-
-# Figura: cada semilla como un punto, la media ± DT por n, y full como referencia
-fig, ax = plt.subplots(figsize=(6, 4))
-ax.scatter(table["n"], table["seconds"], color="grey", alpha=0.6, label="Cada semilla")
-ax.errorbar(summary.index, summary["mean"], yerr=summary["std"], color="black", marker="o", capsize=4, label="Media ± DT")
-ax.axhline(full_seconds, color="firebrick", linestyle="--", label="Cohorte completa (75 muestras)")
-ax.set_xticks(summary.index)
-ax.set_xlabel("n (muestras por grupo)")
-ax.set_ylabel("Tiempo de DESeq2 (s)")
-ax.set_title("Tiempo de ejecución de DESeq2 frente a n")
-ax.legend()
+# Figura con dos paneles: tiempo real y tiempo de CPU
+fig, axes = plt.subplots(1, 2, figsize=(11, 4))
+panels = [
+    (axes[0], "seconds", "Tiempo real (s)"),
+    (axes[1], "cpu_seconds", "Tiempo de CPU (s)"),
+]
+for ax, column, ylabel in panels:
+    summary = table.groupby("n")[column].agg(["mean", "std"])
+    ax.scatter(table["n"], table[column], color="grey", alpha=0.6, label="Cada semilla")
+    ax.errorbar(summary.index, summary["mean"], yerr=summary["std"], color="black", marker="o", capsize=4, label="Media ± DT")
+    ax.axhline(full_times[column], color="firebrick", linestyle="--", label="Cohorte completa (75 muestras)")
+    ax.set_xticks(summary.index)
+    ax.set_xlabel("n (muestras por grupo)")
+    ax.set_ylabel(ylabel)
+    ax.set_ylim(bottom=0)
+    ax.legend()
+fig.suptitle("Tiempo de DESeq2 frente a n")
 fig.tight_layout()
 fig.savefig(snakemake.output.plot, dpi=150)
 plt.close(fig)
