@@ -6,6 +6,8 @@ rule deseq2:
         "results/{subset}/deseq2_all_results.tsv",
     log:
         "logs/{subset}/deseq2.log",
+    benchmark:
+        "benchmarks/{subset}/deseq2.tsv"
     threads: 4
     conda:
         "../envs/python.yaml"
