@@ -34,3 +34,16 @@ rule calculate_metrics:
         "../scripts/calculate_metrics.py"
 
 
+rule plot_benchmark:
+    input:
+        full="benchmarks/full/deseq2.tsv",
+        subsamples=expand("benchmarks/n{n}_s{seed}/deseq2.tsv", n=SIZES, seed=SEEDS),
+    output:
+        table="results/summary/benchmark.tsv",
+        plot="results/summary/benchmark.png",
+    log:
+        "logs/summary/plot_benchmark.log",
+    conda:
+        "../envs/python.yaml"
+    script:
+        "../scripts/plot_benchmark.py"
