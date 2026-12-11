@@ -44,3 +44,21 @@ rule ma_plot:
         lfc_threshold=config["deseq2"]["lfc_threshold"],
     script:
         "../scripts/plot_ma.py"
+
+
+rule top10_genes:
+    input:
+        "results/full/deseq2_all_results.tsv",
+    output:
+        up="results/full/top10_up_genes.tsv",
+        down="results/full/top10_down_genes.tsv",
+        plot="results/full/top10_genes.png",
+    log:
+        "logs/full/top10_genes.log",
+    conda:
+        "../envs/python.yaml"
+    params:
+        alpha=config["deseq2"]["alpha"],
+        lfc_threshold=config["deseq2"]["lfc_threshold"],
+    script:
+        "../scripts/export_top10.py"
