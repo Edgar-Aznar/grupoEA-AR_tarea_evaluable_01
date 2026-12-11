@@ -15,8 +15,21 @@ rule all:
         "results/summary/benchmark.png",
         expand("results/n{n}_s{seed}/samples.tsv", n=SIZES, seed=SEEDS),
         expand("results/n{n}_s{seed}/deseq2_all_results.tsv", n=SIZES, seed=SEEDS),
+        expand(
+            "results/{subset}/enrichment/{library}_{direction}.tsv",
+            subset=config["enrichment"]["subsets"],
+            library=LIBRARIES,
+            direction=DIRECTIONS,
+        ),
+        expand(
+            "results/{subset}/enrichment/{library}_{direction}.png",
+            subset=config["enrichment"]["subsets"],
+            library=LIBRARIES,
+            direction=DIRECTIONS,
+        ),
 
 include: "rules/samples.smk"
 include: "rules/deseq2.smk"
 include: "rules/export.smk"
 include: "rules/summary.smk"
+include: "rules/enrichment.smk"
