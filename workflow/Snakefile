@@ -6,10 +6,15 @@ rule all:
     input:
         "results/full/samples.tsv",
         "results/full/deseq2_all_results.tsv",
+        "results/full/deseq2_de_genes.tsv",
+        "results/full/volcano.png",
+        "results/full/ma.png",
         "results/summary/n_de.tsv",
+        "results/summary/metrics.tsv",
         expand("results/n{n}_s{seed}/samples.tsv", n=SIZES, seed=SEEDS),
         expand("results/n{n}_s{seed}/deseq2_all_results.tsv", n=SIZES, seed=SEEDS),
 
 include: "rules/samples.smk"
 include: "rules/deseq2.smk"
+include: "rules/export.smk"
 include: "rules/summary.smk"
