@@ -61,6 +61,8 @@ Las tablas, figuras de análisis, logs y benchmarks se generan al ejecutar el fl
 | `results/full/deseq2_all_results.tsv` | Resultados de DESeq2 de todos los genes que pasan el filtro |
 | `results/full/deseq2_de_genes.tsv` | Genes DE (padj < α y \|log2FC\| > lfc_threshold) |
 | `results/full/volcano.png`, `results/full/ma.png` | Volcano plot y MA plot |
+| `results/full/top10_up_genes.tsv`, `results/full/top10_down_genes.tsv` | Top 10 genes sobreexpresados y reprimidos, ordenados por padj |
+| `results/full/top10_genes.png` | Gráfico de barras comparativo de los 20 genes seleccionados |
 | `results/n{n}_s{seed}/samples.tsv` | Muestras de cada submuestra (n tumorales + n normales, semilla seed) |
 | `results/n{n}_s{seed}/deseq2_all_results.tsv` | Resultados de DESeq2 de cada submuestra |
 | `results/summary/n_de.tsv` | Número de genes DE de cada submuestra |
@@ -112,8 +114,6 @@ Las tablas, figuras de análisis, logs y benchmarks se generan al ejecutar el fl
 
 ### Edgar Aznar
 
-- Bloque A: exportación de la tabla de genes diferencialmente expresados y generación de las figuras volcano y MA.
+- Bloque A: exportación de genes diferencialmente expresados, figuras volcano y MA, y selección y representación del Top 10 de genes up y down.
 - Bloque B: regla general de enriquecimiento con GSEApy y Enrichr, separación de genes up/down y uso de los genes filtrados como background. Generación de las figuras de enriquecimiento y del grafo de reglas.
 - Bloque D: cálculo de las métricas de estabilidad entre submuestras y generación de la figura comparativa de métricas.
-
-- ...
