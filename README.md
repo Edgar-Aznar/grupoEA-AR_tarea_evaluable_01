@@ -37,10 +37,11 @@ Desde la raíz del proyecto:
 ```bash
 conda env create -p ./.venv -f environment.yml
 conda activate ./.venv
-snakemake -n                                         # dry-run: qué se va a ejecutar
-snakemake                                            # ejecutar
-snakemake --rulegraph | dot -Tpng > results/rulegraph.png
-snakemake --lint                                     # revisar buenas prácticas
+snakemake --profile workflow/profiles/default -n  # dry-run
+snakemake --profile workflow/profiles/default  # ejecutar
+mkdir -p results
+snakemake --profile workflow/profiles/default --rulegraph | dot -Tpng -o results/rulegraph.png
+snakemake --profile workflow/profiles/default --lint
 ```
 
 El perfil `workflow/profiles/default` activa Conda y usa 4 núcleos. La primera
@@ -52,7 +53,7 @@ enriquecimiento) están en `config/config.yaml`.
 
 ## Resultados
 
-Todas las salidas se generan al ejecutar el flujo (no están en el repositorio):
+Las tablas, figuras de análisis, logs y benchmarks se generan al ejecutar el flujo y no se versionan. La excepción es `results/rulegraph.png`, que se incluye en el repositorio.
 
 | Ruta | Contenido |
 |---|---|
@@ -68,8 +69,9 @@ Todas las salidas se generan al ejecutar el flujo (no están en el repositorio):
 | `results/rulegraph.png` | Grafo de reglas del flujo |
 | `logs/` | Un log por regla y subset |
 | `benchmarks/` | Medición de tiempo y memoria de cada ejecución de DESeq2 |
-
-<!-- Edgar: añadir aquí las filas del enriquecimiento y de metrics.png cuando estén en develop -->
+| `results/{subset}/enrichment/{library}_{direction}.tsv` | Resultados de enriquecimiento GO BP y Reactome para genes up y down, en `full` y `n3_s1` |
+| `results/{subset}/enrichment/{library}_{direction}.png` | Gráficos de barras con los 10 términos más significativos (Adjusted P-value < 0,05) |
+| `results/summary/metrics.png` | Gráficas de las métricas frente al tamaño de submuestra, con media ± desviación típica entre semillas |
 
 ## Decisiones de diseño
 
@@ -109,5 +111,9 @@ Todas las salidas se generan al ejecutar el flujo (no están en el repositorio):
 - README.
 
 ### Edgar Aznar
+
+- Bloque A: exportación de la tabla de genes diferencialmente expresados y generación de las figuras volcano y MA.
+- Bloque B: regla general de enriquecimiento con GSEApy y Enrichr, separación de genes up/down y uso de los genes filtrados como background. Generación de las figuras de enriquecimiento y del grafo de reglas.
+- Bloque D: cálculo de las métricas de estabilidad entre submuestras y generación de la figura comparativa de métricas.
 
 - ...
