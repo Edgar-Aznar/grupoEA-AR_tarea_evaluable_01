@@ -16,6 +16,7 @@ rule all:
         "results/summary/metrics.tsv",
         "results/summary/metrics.png",
         "results/summary/benchmark.png",
+        "logs/software_versions.txt",
         expand("results/n{n}_s{seed}/samples.tsv", n=SIZES, seed=SEEDS),
         expand("results/n{n}_s{seed}/deseq2_all_results.tsv", n=SIZES, seed=SEEDS),
         expand(
@@ -36,3 +37,4 @@ include: "rules/deseq2.smk"
 include: "rules/export.smk"
 include: "rules/summary.smk"
 include: "rules/enrichment.smk"
+include: "rules/versions.smk"

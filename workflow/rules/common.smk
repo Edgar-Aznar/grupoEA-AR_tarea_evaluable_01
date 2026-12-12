@@ -1,6 +1,10 @@
+import snakemake
+
 from snakemake.utils import min_version
 
 min_version("9.0")
+
+SNAKEMAKE_VERSION = snakemake.__version__
 
 # Valores del config que usan varias reglas
 SIZES = config["subsampling"]["sizes"]
