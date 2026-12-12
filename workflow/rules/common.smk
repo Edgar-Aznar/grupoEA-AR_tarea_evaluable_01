@@ -17,5 +17,5 @@ wildcard_constraints:
     subset="full|n[0-9]+_s[0-9]+",
     n="[0-9]+",
     seed="[0-9]+",
-    library="go_bp|reactome",
-    direction="up|down",
+    library="|".join(LIBRARIES),
+    direction="|".join(DIRECTIONS),
