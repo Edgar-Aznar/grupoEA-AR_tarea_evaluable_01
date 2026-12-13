@@ -1,0 +1,40 @@
+configfile: "config/config.yaml"
+
+include: "rules/common.smk"
+
+rule all:
+    input:
+        "results/full/samples.tsv",
+        "results/full/deseq2_all_results.tsv",
+        "results/full/deseq2_de_genes.tsv",
+        "results/full/volcano.png",
+        "results/full/ma.png",
+        "results/full/top10_up_genes.tsv",
+        "results/full/top10_down_genes.tsv",
+        "results/full/top10_genes.png",
+        "results/summary/n_de.tsv",
+        "results/summary/metrics.tsv",
+        "results/summary/metrics.png",
+        "results/summary/benchmark.png",
+        "logs/software_versions.txt",
+        expand("results/n{n}_s{seed}/samples.tsv", n=SIZES, seed=SEEDS),
+        expand("results/n{n}_s{seed}/deseq2_all_results.tsv", n=SIZES, seed=SEEDS),
+        expand(
+            "results/{subset}/enrichment/{library}_{direction}.tsv",
+            subset=config["enrichment"]["subsets"],
+            library=LIBRARIES,
+            direction=DIRECTIONS,
+        ),
+        expand(
+            "results/{subset}/enrichment/{library}_{direction}.png",
+            subset=config["enrichment"]["subsets"],
+            library=LIBRARIES,
+            direction=DIRECTIONS,
+        ),
+
+include: "rules/samples.smk"
+include: "rules/deseq2.smk"
+include: "rules/export.smk"
+include: "rules/summary.smk"
+include: "rules/enrichment.smk"
+include: "rules/versions.smk"
